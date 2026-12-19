@@ -338,11 +338,11 @@ const en = {
       "founded": "Established in 2011"
     },
     "hero": {
-      "eyebrow": "THE MANUFACTURING ATELIER",
-      "title": "Crafted to carry.",
-      "highlight": "Made to become yours.",
-      "description": "Explore the people, product directions and production conversations behind your next bag collection. From material selection to packing, a clearly defined brief helps us develop a practical manufacturing plan together.",
-      "primary": "Discuss production",
+      "eyebrow": "OEM & ODM Manufacturing",
+      "title": "From sample",
+      "highlight": "to production.",
+      "description": "We start with your sketch or reference sample. Together, we refine the materials, construction and finish. Once you approve the sample, our team uses it to check each batch before packing.",
+      "primary": "Discuss your project",
       "secondary": "Explore the process",
       "sceneTitle": "A collection in motion",
       "sceneDescription": "Explore a dimensional display of our bag photographs, with the selected product in focus. The photographs remain flat images; the display, lighting and stage create the spatial presentation.",
@@ -354,11 +354,22 @@ const en = {
       "left": "Rotate scene left",
       "right": "Rotate scene right",
       "stages": [
-        "Product collection",
-        "Material detail",
-        "Production journey"
+        "Materials",
+        "Stitching",
+        "Finishing"
       ],
-      "drag": "Drag to explore the scene"
+      "drag": "Drag to explore the scene",
+      "descriptions": [
+        "Aligning the printed fabric with a foam panel",
+        "Stitching the red trim around a pencil case",
+        "Checking the zipper on a finished case"
+      ],
+      "lens": "Magnify detail",
+      "gallery": "Manufacturing stages",
+      "team": "The people behind",
+      "emphasis": "each piece.",
+      "meet": "Meet the team",
+      "factory": "Workshop illustration showing a team preparing zipper tape and components"
     },
     "overview": {
       "eyebrow": "OUR COMPANY",
