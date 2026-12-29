@@ -43,10 +43,10 @@ export default function CategoryCatalogGrid({
     return (
       <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 6 }).map((_, idx) => (
-          <ManufacturingSurface key={idx} className="h-80 animate-pulse p-6">
-            <div className="h-44 rounded-2xl bg-muted" />
-            <div className="mt-5 h-6 w-2/3 rounded bg-muted" />
-            <div className="mt-3 h-4 w-1/2 rounded bg-muted" />
+          <ManufacturingSurface key={idx} className="overflow-hidden rounded-t-full! rounded-b-none! bg-surface! bg-none! pb-6 motion-safe:animate-pulse">
+            <div className="aspect-[4/5] bg-muted" />
+            <div className="mx-6 mt-5 h-6 w-2/3 rounded bg-muted" />
+            <div className="mx-6 mt-3 h-4 w-1/2 rounded bg-muted" />
           </ManufacturingSurface>
         ))}
       </div>
@@ -89,6 +89,7 @@ export default function CategoryCatalogGrid({
           <ProductionCategoryCard
             key={item.id}
             photo={item}
+            description={item.description}
             label={
               item.kind === "local"
                 ? p.local
