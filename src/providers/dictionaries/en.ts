@@ -344,21 +344,21 @@ const en = {
       "description": "We start with your sketch or reference sample. Together, we refine the materials, construction and finish. Once you approve the sample, our team uses it to check each batch before packing.",
       "primary": "Discuss your project",
       "secondary": "Explore the process",
-      "sceneTitle": "A collection in motion",
-      "sceneDescription": "Explore a dimensional display of our bag photographs, with the selected product in focus. The photographs remain flat images; the display, lighting and stage create the spatial presentation.",
-      "sceneLabel": "Interactive production illustration",
-      "loading": "Preparing the 3D production scene.",
-      "fallback": "The 3D scene is unavailable on this device. All production information remains available below.",
-      "pause": "Pause scene animation",
-      "play": "Resume scene animation",
-      "left": "Rotate scene left",
-      "right": "Rotate scene right",
+      "sceneTitle": "How we make your products",
+      "sceneDescription": "Explore the materials, stitching and finishing steps illustrated in our workshop gallery.",
+      "sceneLabel": "Manufacturing gallery",
+      "loading": "Loading production photos…",
+      "fallback": "The gallery is unavailable. You can still explore the manufacturing process below.",
+      "pause": "Pause slideshow",
+      "play": "Play slideshow",
+      "left": "Previous stage",
+      "right": "Next stage",
       "stages": [
         "Materials",
         "Stitching",
         "Finishing"
       ],
-      "drag": "Drag to explore the scene",
+      "drag": "Select a stage to inspect the details.",
       "descriptions": [
         "Aligning the printed fabric with a foam panel",
         "Stitching the red trim around a pencil case",
@@ -649,7 +649,7 @@ const en = {
         ]
       },
       "packaging": {
-        "eyebrow": "PACKAGING & DISPATCH",
+        "eyebrow": "FINAL STAGE · PACKAGING & DISPATCH",
         "title": "Prepare the final product for its next journey.",
         "description": "Packing should reflect both presentation and transport needs. Share the destination and distribution requirements so the appropriate packaging and shipment details can be discussed.",
         "items": [

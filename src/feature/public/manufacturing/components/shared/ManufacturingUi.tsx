@@ -1,3 +1,5 @@
+import DispatchRoute from "./DispatchRoute";
+import StageArtwork from "./StageArtwork";
 import type { ReactNode } from "react";
 import {
   Check,
@@ -7,6 +9,7 @@ import {
   Scissors,
   PenTool,
   ShieldCheck,
+  Flag,
 } from "lucide-react";
 import ManufacturingSurface from "./ManufacturingSurface";
 import type { ContentCopy, HeadingCopy, ModelKind } from "../../types/manufacturing.types";
@@ -27,15 +30,6 @@ export function ManufacturingBlock({
         (dark ? "bg-[#1b1a17] text-[#f2eadb]" : "bg-background text-foreground")
       }
     >
-      <div
-        aria-hidden="true"
-        className={
-          "pointer-events-none absolute inset-0 -z-10 " +
-          (dark
-            ? "bg-[radial-gradient(ellipse_at_100%_0%,rgba(183,146,81,0.11),transparent_65%)]"
-            : "bg-[radial-gradient(ellipse_at_0%_0%,rgba(255,255,255,0.8),transparent_65%)]")
-        }
-      />
       <div className="mx-auto max-w-7xl">{children}</div>
     </section>
   );
@@ -80,7 +74,7 @@ export function ManufacturingCards({
   return (
     <div className="mt-12 grid gap-8 md:grid-cols-3">
       {items.map((item, index) => (
-        <ManufacturingSurface key={item.title} dark={dark} className="p-7 sm:p-8">
+        <ManufacturingSurface key={item.title} dark={dark} className={dark ? "p-7 text-[#f2eadb] sm:p-8" : "p-7 sm:p-8"}>
           <div className="mb-8 flex items-center justify-between">
             <div className="flex size-14 items-center justify-center rounded-[19px] border border-[#f6e6c2] bg-gradient-to-br from-[#f7e8c5] via-[#ccb079] to-[#9c793f] text-[#5c4523] shadow-[3px_4px_0_#8a6b39,inset_1px_1px_2px_#fff9] [transform:rotateY(-15deg)_rotateZ(-6deg)]">
               <Check className="size-6" strokeWidth={1.4} />
@@ -185,18 +179,39 @@ export function ManufacturingStage({
   variant: number;
   dark?: boolean;
 }) {
+  const finalStage = variant === icons.length - 1;
   return (
-    <ManufacturingBlock dark={dark}>
+    <ManufacturingBlock>
+      <div className="mb-10 flex items-center gap-4 sm:gap-6">
+        <span className="flex items-center gap-2 rounded-full bg-[#681529] px-4 py-2 text-sm font-medium tabular-nums text-white">
+          {finalStage && <Flag aria-hidden className="size-4 text-[#f3d498]" />}
+          {String(variant + 1).padStart(2, "0")} / {String(icons.length).padStart(2, "0")}
+        </span>
+        <div aria-hidden className="flex flex-1 gap-1.5 sm:gap-3">
+          {icons.map((_, step) => (
+            <span
+              key={step}
+              className={"h-1 flex-1 rounded-full " + (step <= variant ? "bg-[#a17a42]" : "bg-accent/20")}
+            />
+          ))}
+        </div>
+      </div>
       <div
         className={
-          "grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] " +
+          "grid items-center gap-8 lg:gap-16 lg:grid-cols-2 [&_h2]:text-balance [&_h2]:text-[#541427] " +
           (variant % 2 ? "lg:[&>div:first-child]:order-2" : "")
         }
       >
-        <ManufacturingHeading {...content} dark={dark} />
-        <WorkstationIllustration variant={variant} />
+        <ManufacturingHeading {...content} />
+        <StageArtwork variant={variant} />
       </div>
-      <ManufacturingCards items={content.items} dark={dark} />
+      {finalStage ? (
+        <DispatchRoute>
+          <ManufacturingCards items={content.items} dark={dark} />
+        </DispatchRoute>
+      ) : (
+        <ManufacturingCards items={content.items} dark={dark} />
+      )}
     </ManufacturingBlock>
   );
 }
