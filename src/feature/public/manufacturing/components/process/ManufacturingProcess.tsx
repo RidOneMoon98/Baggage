@@ -15,8 +15,8 @@ export default function ManufacturingProcess({ copy }: CopyProps) {
   const items = copy.process.items;
   const current = items[active];
   return (
-    <ManufacturingBlock id="manufacturing-process" dark>
-      <ManufacturingHeading {...copy.process} dark />
+    <ManufacturingBlock id="manufacturing-process">
+      <ManufacturingHeading {...copy.process} />
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
         <ol className="space-y-4">
           {items.map((item, index) => (
@@ -29,7 +29,7 @@ export default function ManufacturingProcess({ copy }: CopyProps) {
           ))}
         </ol>
         {current && (
-          <ManufacturingSurface dark className="flex flex-col p-7 sm:p-9">
+          <ManufacturingSurface dark className="flex flex-col p-7 text-[#f2eadb] sm:p-9">
             <WorkstationIllustration variant={active} />
             <div className="mt-auto">
               <h3 className="font-serif text-3xl">{current.title}</h3>

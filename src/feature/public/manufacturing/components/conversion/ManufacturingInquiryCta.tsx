@@ -8,8 +8,8 @@ import { Checkbox } from "@/src/components/ui/checkbox";
 import {
   ManufacturingBlock,
   ManufacturingHeading,
-  WorkstationIllustration,
 } from "../shared/ManufacturingUi";
+import StageArtwork from "../shared/StageArtwork";
 import type {
   CopyProps,
   ManufacturingData,
@@ -57,14 +57,14 @@ export default function ManufacturingInquiryCta({
     }
   }
   return (
-    <ManufacturingBlock id="manufacturing-inquiry" dark>
-      <div className="grid gap-12 lg:grid-cols-2">
-        <div>
-          <ManufacturingHeading {...c} dark />
-          <WorkstationIllustration variant={2} />
+    <ManufacturingBlock id="manufacturing-inquiry">
+      <div className="grid items-start gap-8 border-t border-accent/40 pt-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="space-y-6 lg:pt-8 [&_h2]:text-balance [&_h2]:text-[#63172c] lg:[&_h2]:text-6xl">
+          <ManufacturingHeading {...c} />
+          <StageArtwork variant={6} />
         </div>
         <div className="rounded-[32px] border border-white bg-background p-6 text-foreground shadow-[9px_11px_0_#8d754a,0_30px_45px_-25px_black] sm:p-8">
-          <form onSubmit={prepare} className="space-y-6">
+          <form onSubmit={prepare} className="space-y-6 [&_input]:rounded-xl [&_select]:rounded-xl [&_textarea]:rounded-xl [&_label]:text-[#522034] [&_:focus-visible]:ring-[#9c743b]/40">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor={id + "name"} className="mb-2 block text-sm font-medium">
@@ -179,7 +179,7 @@ export default function ManufacturingInquiryCta({
                 ))}
               </div>
             </fieldset>
-            <Button type="submit" size="lg" className="w-full">
+            <Button type="submit" size="lg" className="w-full whitespace-normal rounded-full border border-[#c49a55] bg-[#681529] text-white shadow-md transition-all hover:bg-[#841f37] motion-safe:hover:-translate-y-0.5">
               {c.prepare}
             </Button>
             <p className="text-sm leading-7 text-secondary">{c.note}</p>

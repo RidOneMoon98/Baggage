@@ -73,8 +73,8 @@ export default function ManufacturingHero({ copy }: CopyProps & { data: Manufact
     setIndex((next + scenes.length) % scenes.length);
   }
 
-  return <div className="bg-[linear-gradient(#fff4e970,#fff4e970),url('/manufacturing-atelier/background.webp')] bg-cover bg-top-left font-[family-name:Georgia,Times_New_Roman,Songti_SC,SimSun,serif] text-[#30170f] [&_button]:cursor-pointer [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-[#d59837] motion-reduce:[&_*]:transition-none" lang={locale}>
-    <section className="mx-auto grid max-w-[2100px] min-[851px]:grid-cols-[34%_66%]">
+  return <div className="bg-background font-[family-name:Georgia,Times_New_Roman,Songti_SC,SimSun,serif] text-[#30170f] [&_button]:cursor-pointer [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-[#d59837] motion-reduce:[&_*]:transition-none" lang={locale}>
+    <section className="mx-auto grid max-w-[2100px] bg-background min-[851px]:grid-cols-[34%_66%]">
       <div className="flex flex-col items-start justify-center px-[6vw] pt-10 pb-[30px] min-[851px]:pt-[clamp(54px,6vw,120px)] min-[851px]:pr-[2vw] min-[851px]:pb-[clamp(36px,4vw,85px)] min-[851px]:pl-[3vw] min-[1101px]:pl-[4vw]">
         <p className="flex items-center gap-[1em] font-sans text-[clamp(11px,1vw,18px)] font-semibold tracking-[.21em] text-[#76132a] uppercase before:h-px before:w-[3.5vw] before:bg-[#a67232]">{t.eyebrow}</p>
         <h1 className="my-[.45em] text-[clamp(43px,10vw,68px)] leading-[1.02] font-normal tracking-[-.055em] min-[851px]:text-[min(4.65vw,98px)] [&:lang(zh)]:leading-[1.22] [&:lang(zh)]:tracking-normal">{t.title} <em className="block text-[#76132a]">{t.highlight}</em></h1>
@@ -121,7 +121,7 @@ export default function ManufacturingHero({ copy }: CopyProps & { data: Manufact
         </div>
       </div>
     </section>
-    <section className="group/team grid gap-[4.5vw] bg-background bg-[radial-gradient(ellipse_at_0%_100%,rgba(255,255,255,0.8),transparent_65%)] p-[6vw] text-foreground min-[851px]:grid-cols-[56fr_44fr] min-[851px]:px-[3vw] min-[851px]:py-[1.3vw]">
+    <section className="group/team grid gap-[4.5vw] bg-background p-[6vw] text-foreground min-[851px]:grid-cols-[56fr_44fr] min-[851px]:px-[3vw] min-[851px]:py-[1.3vw]">
       <div className="relative min-h-[48vw] overflow-hidden min-[851px]:min-h-[22vw]"><Image className="object-cover object-[center_44%] transition-transform duration-1000 group-hover/team:scale-[1.035]" src={folder + "/team.webp"} alt={t.factory} fill unoptimized/></div>
       <div className="self-center py-[1vw] text-[clamp(17px,1.4vw,26px)]">
         <p className="font-sans text-[clamp(11px,1vw,18px)] font-semibold tracking-[.21em] text-[#76132a] uppercase">{copy.company.name}</p>

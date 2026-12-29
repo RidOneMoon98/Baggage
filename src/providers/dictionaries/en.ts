@@ -649,7 +649,7 @@ const en = {
         ]
       },
       "packaging": {
-        "eyebrow": "PACKAGING & DISPATCH",
+        "eyebrow": "FINAL STAGE · PACKAGING & DISPATCH",
         "title": "Prepare the final product for its next journey.",
         "description": "Packing should reflect both presentation and transport needs. Share the destination and distribution requirements so the appropriate packaging and shipment details can be discussed.",
         "items": [

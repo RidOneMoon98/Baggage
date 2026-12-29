@@ -14,8 +14,8 @@ export default function ManufacturingStatistics({
     { label: c.reserve, value: String(data.reserveLines), Icon: Layers3 },
   ];
   return (
-    <ManufacturingBlock dark>
-      <ManufacturingHeading {...c} dark />
+    <ManufacturingBlock>
+      <ManufacturingHeading {...c} />
       <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {items.map(({ label, value, Icon }) => (
           <ManufacturingSurface key={label} dark className="overflow-hidden p-7">
