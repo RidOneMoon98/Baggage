@@ -13,12 +13,14 @@ import { ArrowUpRight, Check, Package, Plus } from "lucide-react";
 
 import { Button } from "@/src/components/ui/button";
 import { useInquiryBasket } from "@/src/feature/public/inquiry";
+import { cn } from "@/src/lib/utils";
 import { useLanguage } from "@/src/providers";
 
 import type { CatalogProductCardItem } from "./product-card.types";
 
 interface ProductCardProps {
   product: CatalogProductCardItem;
+  galleryStyle?: boolean;
   onInquire?: () => void;
   redirectToInquiryOnAdd?: boolean;
 }
@@ -45,6 +47,7 @@ export default function ProductCard({
   product,
   onInquire,
   redirectToInquiryOnAdd = false,
+  galleryStyle = false,
 }: ProductCardProps) {
   const router = useRouter();
   const { locale, t } = useLanguage();
@@ -72,6 +75,8 @@ export default function ProductCard({
 
   const detailsHref = `/products/${encodeURIComponent(product.product_id)}`;
   const imageUrl = product.primary_image?.url ?? null;
+  const hasPhoto = imageUrl && failedImage !== imageUrl;
+  const animateGallery = galleryStyle && !reducedMotion;
   const priceLabel = formatStartingPrice(
     product.starting_price,
     product.currency,
@@ -122,6 +127,8 @@ export default function ProductCard({
         pointerX.set(-y * 10);
         pointerY.set(x * 14);
       }}
+      whileHover={animateGallery ? { y: -4 } : undefined}
+      whileTap={animateGallery ? { scale: 0.98 } : undefined}
       onPointerLeave={resetTilt}
       onPointerCancel={resetTilt}
       style={{
@@ -129,10 +136,18 @@ export default function ProductCard({
         rotateY: reducedMotion ? 0 : rotateY,
         transformPerspective: 1200,
       }}
-      className="group relative flex min-w-0 flex-col overflow-hidden rounded-t-[999px] rounded-b-xl border border-primary/5 bg-surface shadow-[0_12px_35px_-24px_rgba(0,0,0,0.25)] transition-[box-shadow,border-color] duration-500 hover:border-accent/30 hover:shadow-[0_30px_65px_-30px_rgba(0,0,0,0.35)] motion-reduce:transition-none"
+      className={cn(
+        "group relative flex min-w-0 flex-col overflow-hidden rounded-t-[999px] rounded-b-xl border border-primary/5 bg-surface shadow-[0_12px_35px_-24px_rgba(0,0,0,0.25)] transition-[box-shadow,border-color] duration-500 hover:border-accent/30 hover:shadow-[0_30px_65px_-30px_rgba(0,0,0,0.35)] motion-reduce:transition-none",
+        galleryStyle && "h-full rounded-b-none",
+      )}
     >
       {/* Arched product stage */}
-      <div className="relative isolate aspect-[4/5] overflow-hidden bg-gradient-to-b from-accent/20 via-surface-muted to-background">
+      <div
+        className={cn(
+          "relative isolate aspect-[4/5] overflow-hidden bg-gradient-to-b from-accent/20 via-surface-muted to-background",
+          galleryStyle && "shrink-0",
+        )}
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_35%_25%,rgba(255,255,255,0.55),transparent_65%)]"
@@ -145,7 +160,10 @@ export default function ProductCard({
           size="icon"
           onClick={() => router.push(detailsHref)}
           aria-label={`${t.productDetails.fullDetails}: ${product.name}`}
-          className="absolute right-[12%] top-[15%] z-20 size-10 rounded-full text-secondary"
+          className={cn(
+            "absolute right-[12%] top-[15%] z-20 size-10 rounded-full text-secondary",
+            galleryStyle && hasPhoto && "bg-white/90 text-primary shadow-sm",
+          )}
         >
           <ArrowUpRight className="size-4" aria-hidden="true" />
         </Button>
@@ -173,9 +191,12 @@ export default function ProductCard({
         <Link
           href={detailsHref}
           aria-label={`${t.productDetails.fullDetails}: ${product.name}`}
-          className="absolute inset-x-[9%] bottom-[20%] top-[25%] flex items-center justify-center rounded-3xl outline-none [perspective:800px] focus-visible:ring-2 focus-visible:ring-accent/50"
+          className={cn(
+            "absolute inset-x-[9%] bottom-[20%] top-[25%] flex items-center justify-center rounded-3xl outline-none [perspective:800px] focus-visible:ring-2 focus-visible:ring-accent/50",
+            galleryStyle && "inset-x-0 top-0 bottom-0 rounded-none focus-visible:ring-inset",
+          )}
         >
-          {imageUrl && failedImage !== imageUrl ? (
+          {hasPhoto ? (
             <motion.img
               key={imageUrl}
               src={imageUrl}
@@ -185,24 +206,36 @@ export default function ProductCard({
               onError={() => setFailedImage(imageUrl)}
               initial={false}
               animate={
-                reducedMotion
-                  ? {
-                      y: 0,
-                      rotate: -10,
-                      rotateY: -12,
-                    }
-                  : {
-                      y: [0, -10, 0],
-                      rotate: [-10, -7, -10],
-                      rotateY: [-12, -4, -12],
-                    }
+                galleryStyle
+                  ? animateGallery
+                    ? {
+                        rotateY: [-3, 3, -3],
+                        rotateX: [1.5, -1.5, 1.5],
+                        scale: [1.035, 1.06, 1.035],
+                      }
+                    : undefined
+                  : reducedMotion
+                    ? {
+                        y: 0,
+                        rotate: -10,
+                        rotateY: -12,
+                      }
+                    : {
+                        y: [0, -10, 0],
+                        rotate: [-10, -7, -10],
+                        rotateY: [-12, -4, -12],
+                      }
               }
               transition={{
                 duration: 6,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="pointer-events-none h-full w-full object-contain drop-shadow-[10px_18px_12px_rgba(0,0,0,0.2)]"
+              className={
+                galleryStyle
+                  ? "pointer-events-none h-full w-full object-cover object-center"
+                  : "pointer-events-none h-full w-full object-contain drop-shadow-[10px_18px_12px_rgba(0,0,0,0.2)]"
+              }
             />
           ) : (
             <Package
@@ -216,7 +249,11 @@ export default function ProductCard({
         {/* Studio caption */}
         <Link
           href={detailsHref}
-          className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-lg py-2 text-[8px] font-medium uppercase tracking-[0.13em] text-secondary outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+          className={cn(
+            "absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-lg py-2 text-[8px] font-medium uppercase tracking-[0.13em] text-secondary outline-none focus-visible:ring-2 focus-visible:ring-accent/50",
+            galleryStyle && hasPhoto &&
+              "bottom-0 left-0 right-0 rounded-none bg-linear-to-t from-white via-white/90 to-transparent px-3 pb-7 pt-10 text-primary [overflow-wrap:anywhere]",
+          )}
         >
           <span>{product.product_code}</span>
 
@@ -230,7 +267,12 @@ export default function ProductCard({
       </div>
 
       {/* Information panel */}
-      <div className="flex flex-1 flex-col bg-surface px-5 pb-4 pt-6 sm:px-6">
+      <div
+        className={cn(
+          "flex flex-1 flex-col bg-surface px-5 pb-4 pt-6 sm:px-6",
+          galleryStyle && "[overflow-wrap:anywhere]",
+        )}
+      >
         <div className="flex items-center justify-between gap-2">
           <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-secondary">
             {product.category.name}

@@ -8,13 +8,13 @@ export function FeaturedProductsSkeleton() {
       {Array.from({ length: 4 }).map((_, idx) => (
         <div
           key={idx}
-          className="flex min-w-[300px] flex-1 flex-col overflow-hidden rounded-t-full border border-[var(--border)] bg-[var(--surface)] sm:min-w-[340px] lg:min-w-[calc(25%-18px)]"
+          className="flex w-[min(100%,340px)] flex-none flex-col overflow-hidden rounded-t-full bg-surface lg:w-[calc(25%-18px)]"
         >
-          <div className="h-[380px] w-full animate-pulse rounded-t-[220px] bg-[var(--background)]/60" />
-          <div className="space-y-3 p-7">
-            <div className="h-3 w-28 animate-pulse rounded bg-[var(--background)]" />
-            <div className="h-7 w-3/4 animate-pulse rounded bg-[var(--background)]" />
-            <div className="h-10 w-full animate-pulse rounded bg-[var(--background)]" />
+          <div className="aspect-[4/5] w-full bg-surface-muted motion-safe:animate-pulse" />
+          <div className="space-y-3 p-6">
+            <div className="h-3 w-28 animate-pulse rounded bg-accent/10" />
+            <div className="h-7 w-3/4 animate-pulse rounded bg-accent/10" />
+            <div className="h-10 w-full animate-pulse rounded bg-accent/10" />
           </div>
         </div>
       ))}

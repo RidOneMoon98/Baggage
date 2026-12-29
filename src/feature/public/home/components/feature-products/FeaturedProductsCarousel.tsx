@@ -26,9 +26,9 @@ export default function FeaturedProductsCarousel({
       {items.map((item) => (
         <div
           key={item.product_id || item.slug}
-          className="min-w-[300px] flex-1 snap-start sm:min-w-[340px] lg:min-w-[calc(25%-18px)]"
+          className="w-[min(100%,340px)] flex-none snap-start lg:w-[calc(25%-18px)]"
         >
-          <ProductCard product={item} redirectToInquiryOnAdd />
+          <ProductCard product={item} redirectToInquiryOnAdd galleryStyle />
         </div>
       ))}
     </div>
